@@ -1,0 +1,419 @@
+
+<h2 class="sr-only">SalesIQ: AI Sales Forecasting and Supply Chain Management Agent for E-Commerce</h2>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem}
+.ml{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.mv{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.mx{font-size:11px;margin-top:2px}
+.pos{color:#0F6E56}.neg{color:#993C1D}
+.tbtn{background:transparent;border:0.5px solid var(--color-border-tertiary);padding:6px 14px;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;color:var(--color-text-secondary)}
+.tbtn.on{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-secondary)}
+.sec{display:none}.sec.on{display:block}
+.bd{font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500}
+.bok{background:#EAF3DE;color:#173404}.bwn{background:#FAEEDA;color:#633806}.ber{background:#FCEBEB;color:#501313}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:7px 10px;font-weight:500;font-size:10px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.05em}
+td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+tr:last-child td{border-bottom:none}
+.cm{padding:10px 14px;border-radius:var(--border-radius-lg);margin-bottom:8px;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.um{background:var(--color-background-secondary)}.am{border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.dot{width:5px;height:5px;background:var(--color-text-secondary);border-radius:50%;animation:bl 1.2s infinite;display:inline-block}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.prog{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-top:4px}
+.pf{height:100%;border-radius:3px}
+.leg{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)}
+.lsq{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+</style>
+
+<div style="display:flex;align-items:flex-start;justify-content:space-between;padding:.5rem 0 1.25rem;gap:8px;flex-wrap:wrap">
+  <div>
+    <div style="font-size:17px;font-weight:500;color:var(--color-text-primary)">SalesIQ</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-top:1px">AI Sales Forecasting & Supply Chain Agent · E-Commerce</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <select style="font-size:12px;padding:4px 8px"><option>Electronics & Fashion Store</option><option>Sports & Outdoor</option><option>Home & Lifestyle</option></select>
+    <div style="display:flex;align-items:center;gap:5px;background:#EAF3DE;border-radius:var(--border-radius-md);padding:4px 10px">
+      <div style="width:6px;height:6px;background:#3B6D11;border-radius:50%"></div>
+      <span style="font-size:11px;color:#27500A;font-weight:500">Agent Active</span>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap">
+  <button class="tbtn on" onclick="doTab('overview',this)">Overview</button>
+  <button class="tbtn" onclick="doTab('forecast',this)">Forecast</button>
+  <button class="tbtn" onclick="doTab('supply',this)">Supply Chain</button>
+  <button class="tbtn" onclick="doTab('inventory',this)">Inventory</button>
+  <button class="tbtn" onclick="doTab('agent',this)">AI Agent</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="s-overview" class="sec on">
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem">
+    <div class="mc"><div class="ml">2024 Revenue</div><div class="mv">$2.37M</div><div class="mx pos">+18.4% vs 2023</div></div>
+    <div class="mc"><div class="ml">Units Sold</div><div class="mv">23,700</div><div class="mx pos">+14.2% vs 2023</div></div>
+    <div class="mc"><div class="ml">Avg Order Value</div><div class="mv">$99.80</div><div class="mx pos">+3.7% vs 2023</div></div>
+    <div class="mc"><div class="ml">Return Rate</div><div class="mv">3.2%</div><div class="mx pos">↓ from 4.0%</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1rem">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Monthly Revenue 2024</div>
+      <div style="position:relative;height:195px"><canvas id="revC" role="img" aria-label="Monthly revenue 2024 line chart peaking at $312K in November"></canvas></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">By Category</div>
+      <div style="position:relative;height:160px"><canvas id="catC" role="img" aria-label="Revenue share by category doughnut chart"></canvas></div>
+      <div style="display:flex;flex-direction:column;gap:3px;margin-top:10px">
+        <div class="leg"><span class="lsq" style="background:#1D9E75"></span>Electronics 30%</div>
+        <div class="leg"><span class="lsq" style="background:#378ADD"></span>Clothing 23%</div>
+        <div class="leg"><span class="lsq" style="background:#BA7517"></span>Home & Garden 19%</div>
+        <div class="leg"><span class="lsq" style="background:#7F77DD"></span>Sports 15%</div>
+        <div class="leg"><span class="lsq" style="background:#D85A30"></span>Books 13%</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Year-over-Year Revenue Comparison</div>
+      <div style="display:flex;gap:10px">
+        <div class="leg"><span class="lsq" style="background:#1D9E75"></span>2024</div>
+        <div class="leg"><span class="lsq" style="background:#B4B2A9"></span>2023</div>
+      </div>
+    </div>
+    <div style="position:relative;height:155px"><canvas id="yoyC" role="img" aria-label="Bar chart comparing monthly revenue 2023 vs 2024"></canvas></div>
+  </div>
+</div>
+
+<!-- FORECAST -->
+<div id="s-forecast" class="sec">
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.25rem">
+    <div class="mc"><div class="ml">Q1 2025 Forecast</div><div class="mv">$857K</div><div class="mx pos">+14.2% vs Q1 2024</div></div>
+    <div class="mc"><div class="ml">Model Accuracy (MAPE)</div><div class="mv">94.3%</div><div class="mx" style="color:var(--color-text-secondary)">Ensemble method</div></div>
+    <div class="mc"><div class="ml">Peak Demand Week</div><div class="mv">Mar 10–16</div><div class="mx" style="color:var(--color-text-secondary)">Spring demand surge</div></div>
+  </div>
+  <div class="card" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;flex-wrap:wrap;gap:8px">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">90-Day Revenue Forecast + 95% Confidence Interval</div>
+      <div style="display:flex;gap:8px">
+        <select id="fcMod" style="font-size:12px;padding:3px 7px"><option>Ensemble</option><option>ARIMA</option><option>Exp Smoothing</option><option>Prophet</option></select>
+        <button onclick="renderForecast()" style="font-size:12px;padding:3px 10px">Recalculate</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin-bottom:8px;flex-wrap:wrap">
+      <div class="leg"><span class="lsq" style="background:#1D9E75"></span>Historical</div>
+      <div class="leg"><span class="lsq" style="background:#BA7517;border:1px dashed #BA7517"></span>Forecast</div>
+      <div class="leg"><span class="lsq" style="background:rgba(186,117,23,0.25)"></span>95% CI</div>
+    </div>
+    <div style="position:relative;height:255px"><canvas id="fcC" role="img" aria-label="Forecast chart with historical data and 90-day prediction with confidence interval"></canvas></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Category-Level 3-Month Forecast</div>
+    <table>
+      <thead><tr><th>Category</th><th>Jan 2025</th><th>Feb 2025</th><th>Mar 2025</th><th>3M Total</th><th>YoY Growth</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>Electronics</td><td>$94.2K</td><td>$87.4K</td><td>$99.8K</td><td>$281.4K</td><td class="pos">+8.4%</td><td><span class="bd bok">91%</span></td></tr>
+        <tr><td>Clothing</td><td>$65.1K</td><td>$62.3K</td><td>$71.2K</td><td>$198.6K</td><td class="pos">+4.2%</td><td><span class="bd bok">88%</span></td></tr>
+        <tr><td>Home & Garden</td><td>$52.8K</td><td>$55.6K</td><td>$61.4K</td><td>$169.8K</td><td class="pos">+6.8%</td><td><span class="bd bok">82%</span></td></tr>
+        <tr><td>Sports</td><td>$41.2K</td><td>$43.7K</td><td>$49.1K</td><td>$134.0K</td><td class="pos">+9.2%</td><td><span class="bd bwn">79%</span></td></tr>
+        <tr><td>Books</td><td>$28.4K</td><td>$27.1K</td><td>$29.2K</td><td>$84.7K</td><td class="pos">+1.1%</td><td><span class="bd bok">93%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SUPPLY CHAIN -->
+<div id="s-supply" class="sec">
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem">
+    <div class="mc"><div class="ml">Avg Lead Time</div><div class="mv">18.4d</div><div class="mx neg">+2.4d vs target</div></div>
+    <div class="mc"><div class="ml">On-Time Delivery</div><div class="mv">87.3%</div><div class="mx neg">-4.7% vs 92% target</div></div>
+    <div class="mc"><div class="ml">At-Risk Suppliers</div><div class="mv" style="color:#993C1D">3</div><div class="mx neg">Needs immediate action</div></div>
+    <div class="mc"><div class="ml">Supply Chain Cost</div><div class="mv">$284K</div><div class="mx neg">+8.1% vs 2023</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:3fr 2fr;gap:1rem;margin-bottom:1rem">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Supplier Risk Assessment</div>
+      <table>
+        <thead><tr><th>Supplier</th><th>Lead Time</th><th>Reliability</th><th>Risk</th><th>Recommended Action</th></tr></thead>
+        <tbody>
+          <tr><td>Apple Inc</td><td>14d</td><td>95%</td><td><span class="bd bok">Low</span></td><td style="font-size:11px;color:var(--color-text-secondary)">Maintain & expand</td></tr>
+          <tr><td>Samsung Electronics</td><td>18d</td><td>91%</td><td><span class="bd bok">Low</span></td><td style="font-size:11px;color:var(--color-text-secondary)">Negotiate lead time</td></tr>
+          <tr><td>Nike Corp</td><td>21d</td><td>88%</td><td><span class="bd bwn">Medium</span></td><td style="font-size:11px;color:#633806">Monitor quarterly</td></tr>
+          <tr><td>Alibaba Textiles</td><td>35d</td><td>72%</td><td><span class="bd ber">High</span></td><td style="font-size:11px;color:#501313;font-weight:500">Find alternative NOW</td></tr>
+          <tr><td>Bosch Home</td><td>16d</td><td>93%</td><td><span class="bd bok">Low</span></td><td style="font-size:11px;color:var(--color-text-secondary)">Best-in-class partner</td></tr>
+          <tr><td>Adidas AG</td><td>24d</td><td>82%</td><td><span class="bd bwn">Medium</span></td><td style="font-size:11px;color:#633806">Review SLA monthly</td></tr>
+          <tr><td>Penguin Books</td><td>12d</td><td>97%</td><td><span class="bd bok">Low</span></td><td style="font-size:11px;color:var(--color-text-secondary)">Top performer</td></tr>
+          <tr><td>FastShip Logistics</td><td>3d</td><td>76%</td><td><span class="bd ber">High</span></td><td style="font-size:11px;color:#501313;font-weight:500">Replace within 60d</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Lead Time: Actual vs Target</div>
+      <div style="display:flex;gap:10px;margin-bottom:8px">
+        <div class="leg"><span class="lsq" style="background:#378ADD"></span>Actual</div>
+        <div class="leg"><span class="lsq" style="background:#B4B2A9"></span>Target</div>
+      </div>
+      <div style="position:relative;height:245px"><canvas id="ltC" role="img" aria-label="Bar chart of actual vs target lead times by supplier category"></canvas></div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">AI Reorder Recommendations</div>
+    <table>
+      <thead><tr><th>Product</th><th>Stock</th><th>30d Demand</th><th>Reorder Qty</th><th>Order By</th><th>Est. Cost</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>iPhone 15 Pro</td><td>45u</td><td>89u</td><td>120u</td><td style="font-weight:500;color:#993C1D">TODAY</td><td>$107,880</td><td><span class="bd ber">Critical</span></td></tr>
+        <tr><td>Sony WH-1000XM5</td><td>23u</td><td>38u</td><td>60u</td><td style="font-weight:500;color:#993C1D">TODAY</td><td>$21,000</td><td><span class="bd ber">Critical</span></td></tr>
+        <tr><td>Samsung Galaxy S24</td><td>78u</td><td>95u</td><td>100u</td><td style="color:#BA7517">Jan 16</td><td>$69,900</td><td><span class="bd bwn">High</span></td></tr>
+        <tr><td>Bosch Coffee Maker</td><td>33u</td><td>51u</td><td>60u</td><td style="color:#BA7517">Jan 15</td><td>$8,940</td><td><span class="bd bwn">High</span></td></tr>
+        <tr><td>Nike Air Max 270</td><td>120u</td><td>98u</td><td>80u</td><td style="color:var(--color-text-secondary)">Jan 28</td><td>$10,320</td><td><span class="bd bok">Normal</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<div id="s-inventory" class="sec">
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem">
+    <div class="mc"><div class="ml">Total Active SKUs</div><div class="mv">247</div><div class="mx" style="color:var(--color-text-secondary)">32 categories</div></div>
+    <div class="mc"><div class="ml">Stockout Risk (30d)</div><div class="mv" style="color:#993C1D">14</div><div class="mx neg">Items need attention</div></div>
+    <div class="mc"><div class="ml">Overstock Items</div><div class="mv" style="color:#BA7517">8</div><div class="mx neg">$124K capital tied up</div></div>
+    <div class="mc"><div class="ml">Inventory Turnover</div><div class="mv">4.8×</div><div class="mx pos">+0.6 vs 2023</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1rem">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem">Stock Level vs Reorder Point</div>
+      <div style="display:flex;gap:12px;margin-bottom:8px">
+        <div class="leg"><span class="lsq" style="background:#E24B4A"></span>Below reorder point</div>
+        <div class="leg"><span class="lsq" style="background:#1D9E75"></span>Adequate</div>
+        <div class="leg"><span class="lsq" style="background:rgba(186,117,23,0.4)"></span>Reorder point</div>
+      </div>
+      <div style="position:relative;height:255px"><canvas id="stC" role="img" aria-label="Horizontal bar chart of stock levels vs reorder points for top products"></canvas></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Category Health Score</div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--color-text-secondary)">Electronics</span><span>68%</span></div><div class="prog"><div class="pf" style="width:68%;background:#1D9E75"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--color-text-secondary)">Clothing</span><span>82%</span></div><div class="prog"><div class="pf" style="width:82%;background:#1D9E75"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--color-text-secondary)">Home & Garden</span><span>74%</span></div><div class="prog"><div class="pf" style="width:74%;background:#1D9E75"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--color-text-secondary)">Sports</span><span>45%</span></div><div class="prog"><div class="pf" style="width:45%;background:#BA7517"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--color-text-secondary)">Books</span><span>91%</span></div><div class="prog"><div class="pf" style="width:91%;background:#1D9E75"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Stockout Risk Alert</div>
+    <table>
+      <thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Daily Velocity</th><th>Days to Stockout</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>iPhone 15 Pro 256GB</td><td>Electronics</td><td>45</td><td>4.2/day</td><td style="font-weight:500;color:#993C1D">11 days</td><td><span class="bd ber">Critical</span></td></tr>
+        <tr><td>Sony WH-1000XM5</td><td>Electronics</td><td>23</td><td>1.8/day</td><td style="font-weight:500;color:#993C1D">13 days</td><td><span class="bd ber">Critical</span></td></tr>
+        <tr><td>Bosch Coffee Maker Pro</td><td>Home & Garden</td><td>33</td><td>1.4/day</td><td style="color:#BA7517">24 days</td><td><span class="bd bwn">Warning</span></td></tr>
+        <tr><td>Nike Running Shorts M</td><td>Sports</td><td>41</td><td>1.5/day</td><td style="color:#BA7517">27 days</td><td><span class="bd bwn">Warning</span></td></tr>
+        <tr><td>Samsung 4K Monitor 27"</td><td>Electronics</td><td>67</td><td>2.1/day</td><td style="color:var(--color-text-secondary)">32 days</td><td><span class="bd bwn">Watch</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- AI AGENT -->
+<div id="s-agent" class="sec">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Live AI Insights</div>
+      <div id="insights" style="font-size:13px;color:var(--color-text-secondary);line-height:1.7;min-height:90px">
+        <div style="display:flex;gap:5px;align-items:center"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="margin-left:4px">Analyzing your data...</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">Quick Queries</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <button onclick="ask('What are my top 3 supply chain risks and immediate actions?')" style="text-align:left;font-size:12px;padding:7px 10px">Top supply chain risks & actions ↗</button>
+        <button onclick="ask('Which products should I prioritize for spring 2025 demand?')" style="text-align:left;font-size:12px;padding:7px 10px">Spring 2025 product priorities ↗</button>
+        <button onclick="ask('How can I reduce my $124K overstock and tied-up capital?')" style="text-align:left;font-size:12px;padding:7px 10px">Reduce overstock & free capital ↗</button>
+        <button onclick="ask('Predict my Q2 2025 revenue with confidence intervals')" style="text-align:left;font-size:12px;padding:7px 10px">Q2 2025 revenue prediction ↗</button>
+        <button onclick="ask('Which suppliers should I replace and what are good alternatives?')" style="text-align:left;font-size:12px;padding:7px 10px">Supplier replacement strategy ↗</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem">AI Forecasting Agent</div>
+    <div id="chat" style="min-height:280px;max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:1rem">
+      <div class="cm am">Hello! I'm SalesIQ's AI Agent with full visibility into your 2024 operations: $2.37M revenue (+18.4%), 23,700 units, 12 suppliers (3 at-risk), and 14 items at stockout risk in the next 30 days. I combine sales forecasting, supply chain analysis, and inventory optimization into one agent. What would you like to analyze?</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="inp" placeholder="Ask about forecasts, inventory risks, suppliers, demand predictions..." style="flex:1;font-size:13px" onkeydown="if(event.key==='Enter')doSend()">
+      <button onclick="doSend()" style="font-size:13px;padding:0 16px">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const D=window.matchMedia('(prefers-color-scheme: dark)').matches;
+const GC=D?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';
+const TC=D?'#888780':'#888780';
+const CH={};
+const RD={};
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const R24=[145,132,158,167,175,183,195,187,201,228,312,287];
+const R23=[118,112,134,140,148,155,162,158,171,193,261,239];
+
+function mk(id,cfg){if(CH[id])CH[id].destroy();const c=document.getElementById(id);if(c)CH[id]=new Chart(c,cfg);}
+function yax(){return{y:{grid:{color:GC},ticks:{color:TC,callback:v=>'$'+v+'K'},border:{display:false}},x:{grid:{display:false},ticks:{color:TC},border:{display:false}}};}
+
+function renderOverview(){
+  mk('revC',{type:'line',data:{labels:MO,datasets:[{data:R24,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#1D9E75',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:yax()}});
+  mk('catC',{type:'doughnut',data:{labels:['Electronics','Clothing','Home & Garden','Sports','Books'],datasets:[{data:[706,543,456,348,315],backgroundColor:['#1D9E75','#378ADD','#BA7517','#7F77DD','#D85A30'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'62%'}});
+  mk('yoyC',{type:'bar',data:{labels:MO,datasets:[{data:R23,backgroundColor:D?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.1)',borderRadius:2},{data:R24,backgroundColor:'#1D9E75',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:yax()}});
+}
+
+function renderForecast(){
+  const fc=[],uc=[],lc=[];
+  let v=287;
+  for(let i=0;i<13;i++){
+    const s=1+0.06*Math.sin(2*Math.PI*(i+1)/12);
+    v=Math.round(v*1.025*s*(1+(Math.random()-.5)*0.03));
+    const ci=Math.round(v*0.09*(1+i*0.04));
+    fc.push(v);uc.push(v+ci);lc.push(v-ci);
+  }
+  const hL=MO.map(m=>m+' 24');
+  const fL=['J','F','M','A','M','J','J','A','S','O','N','D','J'].map((m,i)=>m+(i<12?'25':'26'));
+  const hist=[...R24,...Array(13).fill(null)];
+  const fcd=[...Array(11).fill(null),287,...fc];
+  const ucd=[...Array(11).fill(null),287,...uc];
+  const lcd=[...Array(11).fill(null),287,...lc];
+  mk('fcC',{type:'line',data:{labels:[...hL,...fL],datasets:[
+    {data:hist,borderColor:'#1D9E75',tension:0.3,pointRadius:2,borderWidth:2,backgroundColor:'transparent'},
+    {data:lcd,borderColor:'transparent',pointRadius:0,borderWidth:0,fill:'+1',backgroundColor:'rgba(186,117,23,0.18)'},
+    {data:ucd,borderColor:'transparent',pointRadius:0,borderWidth:0,fill:false},
+    {data:fcd,borderColor:'#BA7517',borderDash:[5,3],tension:0.3,pointRadius:2,borderWidth:2,backgroundColor:'transparent'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+    y:{grid:{color:GC},ticks:{color:TC,callback:v=>'$'+v+'K'},border:{display:false}},
+    x:{grid:{display:false},ticks:{color:TC,maxTicksLimit:12,maxRotation:45,font:{size:10}},border:{display:false}}
+  }}});
+}
+
+function renderSupply(){
+  mk('ltC',{type:'bar',data:{labels:['Electronics','Clothing','Home & Gard.','Sports','Books'],datasets:[
+    {label:'Actual',data:[16,28,16,24,12],backgroundColor:'#378ADD',borderRadius:3},
+    {label:'Target',data:[14,21,14,21,10],backgroundColor:D?'rgba(255,255,255,0.12)':'rgba(0,0,0,0.1)',borderRadius:3}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+    y:{grid:{color:GC},ticks:{color:TC,callback:v=>v+'d'},border:{display:false}},
+    x:{grid:{display:false},ticks:{color:TC,font:{size:10}},border:{display:false}}
+  }}});
+}
+
+function renderInventory(){
+  const pr=['iPhone 15 Pro','Sony XM5','Nike Air Max','Samsung S24','Bosch Coffee','Adidas Boost','Penguin Books'];
+  const st=[45,23,120,78,33,67,142];
+  const rp=[50,30,80,60,40,50,100];
+  mk('stC',{type:'bar',data:{labels:pr,datasets:[
+    {data:st,backgroundColor:st.map((s,i)=>s<rp[i]?'#E24B4A':'#1D9E75'),borderRadius:2},
+    {data:rp,backgroundColor:'rgba(186,117,23,0.35)',borderRadius:2}
+  ]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+    x:{grid:{color:GC},ticks:{color:TC},border:{display:false}},
+    y:{grid:{display:false},ticks:{color:TC,font:{size:10}},border:{display:false}}
+  }}});
+}
+
+function doTab(name,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+name).classList.add('on');
+  btn.classList.add('on');
+  if(!RD[name]){
+    RD[name]=true;
+    if(name==='overview')renderOverview();
+    else if(name==='forecast')renderForecast();
+    else if(name==='supply')renderSupply();
+    else if(name==='inventory')renderInventory();
+  }
+}
+
+const SYS=`You are SalesIQ, an expert AI Sales Forecasting and Supply Chain agent for an e-commerce business. You have live access to their complete operational data.
+
+2024 RESULTS:
+Revenue: $2.37M (+18.4% YoY). Units: 23,700 (+14.2%). AOV: $99.80 (+3.7%). Return rate: 3.2% (down from 4.0%).
+Monthly: Jan $145K, Feb $132K, Mar $158K, Apr $167K, May $175K, Jun $183K, Jul $195K, Aug $187K, Sep $201K, Oct $228K, Nov $312K (peak), Dec $287K.
+
+CATEGORIES: Electronics $706K (30%, +8.4% forecast), Clothing $543K (23%, +4.2%), Home & Garden $456K (19%, +6.8%), Sports $348K (15%, +9.2% fastest growing), Books $315K (13%, +1.1%).
+
+Q1 2025 FORECAST: $857K (+14.2%). Jan $281K, Feb $266K, Mar $310K.
+
+SUPPLY CHAIN: Lead time 18.4d (target 16d). On-time 87.3% (target 92%). 
+HIGH RISK: Alibaba Textiles (72% reliability, 35d lead — REPLACE), FastShip Logistics (76% reliability — REPLACE within 60d).
+BEST: Penguin Books 97% reliability 12d, Bosch Home 93% 16d.
+
+CRITICAL INVENTORY ALERTS:
+- iPhone 15 Pro: 45 units, 11 days to stockout → ORDER TODAY (120 units, $107,880)
+- Sony WH-1000XM5: 23 units, 13 days → ORDER TODAY (60 units, $21,000)
+- 14 total items at risk. 8 items overstocked ($124K tied up). Turnover: 4.8x (target 5.0x).
+
+Respond with specific, data-driven, actionable recommendations. Prioritize by urgency and business impact. Use bullet points. Reference exact numbers from the data. Be concise but comprehensive.`;
+
+let HIST=[{role:'assistant',content:'Hello! I\'m SalesIQ\'s AI Agent with full visibility into your 2024 operations: $2.37M revenue (+18.4%), 23,700 units, 12 suppliers (3 at-risk), and 14 items at stockout risk in the next 30 days. I combine sales forecasting, supply chain analysis, and inventory optimization into one agent. What would you like to analyze?'}];
+
+function addMsg(role,text){
+  const ch=document.getElementById('chat');
+  const d=document.createElement('div');
+  d.className='cm '+(role==='user'?'um':'am');
+  d.textContent=text;
+  ch.appendChild(d);ch.scrollTop=ch.scrollHeight;
+  return d;
+}
+
+function addTyping(){
+  const ch=document.getElementById('chat');
+  const d=document.createElement('div');
+  d.className='cm am';d.id='typ';
+  d.innerHTML='<div style="display:flex;gap:4px"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  ch.appendChild(d);ch.scrollTop=ch.scrollHeight;
+}
+
+async function callClaude(msgs){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:msgs.slice(-12)})});
+  const d=await r.json();
+  return d.content?.map(c=>c.text||'').join('')||'Unable to generate a response. Please try again.';
+}
+
+async function doSend(){
+  const inp=document.getElementById('inp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  addMsg('user',msg);
+  HIST.push({role:'user',content:msg});
+  addTyping();
+  try{
+    const rep=await callClaude(HIST);
+    document.getElementById('typ')?.remove();
+    addMsg('assistant',rep);
+    HIST.push({role:'assistant',content:rep});
+  }catch(e){
+    document.getElementById('typ')?.remove();
+    addMsg('assistant','Connection error. Please try again.');
+  }
+}
+
+function ask(q){
+  document.querySelectorAll('.tbtn')[4].click();
+  setTimeout(()=>{document.getElementById('inp').value=q;doSend();},80);
+}
+
+async function loadInsights(){
+  try{
+    const r=await callClaude([{role:'user',content:'Give me exactly 5 key insights for this week. Format: one per line starting with 🔴 (critical/urgent), 🟡 (warning/watch), or 🟢 (opportunity). Include a specific number or metric in each. Max 15 words per line.'}]);
+    const el=document.getElementById('insights');
+    el.style.color='var(--color-text-primary)';
+    el.style.whiteSpace='pre-wrap';
+    el.textContent=r;
+  }catch(e){
+    document.getElementById('insights').textContent='Live insights unavailable — use the chat agent below for analysis.';
+  }
+}
+
+setTimeout(()=>{renderOverview();RD.overview=true;loadInsights();},120);
+</script>
